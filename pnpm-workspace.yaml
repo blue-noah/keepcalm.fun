@@ -1,0 +1,4 @@
+# Dependencies' build scripts that pnpm may run. workerd (Cloudflare's local runtime, a
+# dependency of cf) downloads a binary that only local simulation needs, not the deploy.
+allowBuilds:
+  workerd: false

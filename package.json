@@ -1,0 +1,25 @@
+{
+  "name": "keepcalm.fun",
+  "private": true,
+  "license": "UNLICENSED",
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && cf deploy dist",
+    "smoke": "node scripts/smoke.mjs",
+    "og": "node scripts/og-image.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "cf": "1.4.0",
+    "playwright": "1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "vite-plugin-handlebars": "^2.0.3"
+  }
+}

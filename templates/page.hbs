@@ -1,0 +1,135 @@
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="{{site}}{{path}}" />
+  <link rel="alternate" hreflang="{{lang}}" href="{{site}}{{path}}" />
+  <link rel="alternate" hreflang="{{other.lang}}" href="{{site}}{{other.path}}" />
+  <link rel="alternate" hreflang="x-default" href="{{site}}/en/" />
+  <meta name="theme-color" content="#ffdfc9" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="keepcalm.fun" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:url" content="{{site}}{{path}}" />
+  <meta property="og:locale" content="{{locale}}" />
+  <meta property="og:image" content="{{site}}/og-{{lang}}.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- First visit to the Italian page with a browser in another language: go to the English one.
+       The language switch stores the choice, which wins from then on. -->
+  <script>
+    try {
+      const lang = localStorage.getItem('lang') ?? navigator.language;
+      if (document.documentElement.lang === 'it' && !/^it\b/i.test(lang)) location.replace('/en/' + location.hash);
+    } catch {}
+  </script>
+  <!-- Inline: Chrome ignores the opt-in when it arrives late from a stylesheet. -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+  </style>
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+  <a class="skip" href="#hirahira">{{skip}}</a>
+  <div class="sun" aria-hidden="true"></div>
+
+  <header class="hero" id="top">
+    <nav class="bar">
+      <a class="bar__name" href="{{path}}">keepcalm.fun</a>
+      <a class="bar__lang" href="{{other.path}}" hreflang="{{other.lang}}" lang="{{other.lang}}" onclick="try { localStorage.setItem('lang', this.lang) } catch {}">{{other.label}}</a>
+    </nav>
+    <div class="hero__words">
+      <h1>{{hero.title}}</h1>
+      <p>{{hero.text}}</p>
+    </div>
+    <div class="toys" aria-hidden="true">
+      {{#each toys}}<span class="toy"><img src="/img/toys/{{this}}.svg" alt="" width="96" height="96" /></span>{{/each}}
+    </div>
+  </header>
+
+  <main>
+    <section class="game garden" id="hirahira" aria-labelledby="hirahira-title">
+      <fieldset class="seasons">
+        <legend class="hidden">{{hirahira.legend}}</legend>
+        <div class="screen">
+          {{#each seasons}}
+          <img
+            class="season season--{{id}}"
+            src="/img/hirahira-{{id}}-1280.avif"
+            srcset="/img/hirahira-{{id}}-800.avif 800w, /img/hirahira-{{id}}-1280.avif 1280w, /img/hirahira-{{id}}-1760.avif 1760w"
+            sizes="(width < 60rem) 94vw, min(62vw, 72rem)"
+            width="1760" height="990" loading="lazy" decoding="async" alt="{{alt}}"
+          />
+          {{/each}}
+        </div>
+        <div class="seasons__pick">
+          {{#each seasons}}
+          <label><input type="radio" name="season" value="{{id}}" {{#if @first}}checked{{/if}} /><span>{{name}}</span></label>
+          {{/each}}
+        </div>
+      </fieldset>
+      <!-- Today's season (northern hemisphere, as in the game), before the pictures load. -->
+      <script>
+        document.querySelectorAll('[name=season]')[Math.floor(((new Date().getMonth() + 10) % 12) / 3)].checked = true;
+      </script>
+      <div class="game__words">
+        <h2 id="hirahira-title">{{hirahira.title}}</h2>
+        <p class="lead">{{hirahira.lead}}</p>
+        <p>{{hirahira.text}}</p>
+        <p class="actions">
+          <a class="button" href="{{links.hirahiraPlay}}">{{hirahira.play}}</a>
+          <a href="{{links.hirahira}}">{{hirahira.more}}</a>
+        </p>
+        <p class="note">{{hirahira.needs}}</p>
+        <p class="note">
+          {{hirahira.also}}
+          <a href="{{links.hirahiraAmiga}}">Amiga 1200</a> {{hirahira.and}} <a href="{{links.hirahiraMsx}}">MSX2++</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="game beach" id="dinoshark" aria-labelledby="dinoshark-title">
+      <div class="stage">
+        <div class="screen">
+          <img
+            src="/img/dinoshark-1280.avif"
+            srcset="/img/dinoshark-800.avif 800w, /img/dinoshark-1280.avif 1280w, /img/dinoshark-1554.avif 1554w"
+            sizes="(width < 60rem) 94vw, min(62vw, 72rem)"
+            width="1554" height="856" loading="lazy" decoding="async" alt="{{dinoshark.alt}}"
+          />
+        </div>
+        <div class="walk" aria-hidden="true"><div class="walk__dino"></div></div>
+      </div>
+      <div class="game__words">
+        <h2 id="dinoshark-title">{{dinoshark.title}}</h2>
+        <p class="lead">{{dinoshark.lead}}</p>
+        <p>{{dinoshark.text}}</p>
+        <p class="actions">
+          <a class="button" href="{{links.dinoshark}}">{{dinoshark.play}}</a>
+          <a href="{{links.dinosharkCode}}">{{dinoshark.more}}</a>
+        </p>
+        <p class="note">{{dinoshark.needs}}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="night">
+    <div class="night__words">
+      <h2>{{night.title}}</h2>
+      <p>{{night.text}}</p>
+      <p><a href="#top">{{night.top}}</a></p>
+    </div>
+    <img class="night__dino" src="/img/dino-sleep.webp" width="782" height="790" loading="lazy" alt="" />
+  </footer>
+</body>

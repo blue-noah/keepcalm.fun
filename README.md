@@ -1,0 +1,23 @@
+# keepcalm.fun
+
+The front door to the games on [keepcalm.fun](https://keepcalm.fun): HiraHira and Dinoshark. One page that goes from dawn to night as you scroll, in Italian at `/` and in English at `/en/`. Static HTML and CSS, built with Vite; the only JavaScript picks the language and today's season.
+
+```sh
+pnpm install
+pnpm dev
+pnpm build && pnpm smoke   # the checks the CI runs, with pnpm format:check
+pnpm build && pnpm og      # retake the social pictures and the touch icon
+pnpm run deploy            # publish from this machine (needs `cf auth login`)
+```
+
+## Where things are
+
+- `data/it.js`, `data/en.js`: the words. `data/shared.js`: the addresses of the games.
+- `templates/page.hbs`: the page. `css/site.css`: all of its style.
+- `img/`: pictures taken from the two games. Adding a game means a section in `page.hbs` and its words in `data/`.
+
+## Publishing
+
+Every merge into `main` is published by the `ci` workflow, as the assets-only Worker `keepcalm` (`cloudflare.config.ts`). It needs two repository secrets: `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN` with Account › Workers Scripts › Edit and Zone › Workers Routes › Edit on `keepcalm.fun`. Without them it publishes nothing and says so.
+
+`www.keepcalm.fun` is sent to `keepcalm.fun` by a Redirect Rule of the Cloudflare zone.

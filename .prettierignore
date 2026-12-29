@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.cloudflare/
+pnpm-lock.yaml
+templates/
+img/
+public/
