@@ -21,3 +21,7 @@ pnpm run deploy            # publish from this machine (needs `cf auth login`)
 Every merge into `main` is published by the `ci` workflow, as the assets-only Worker `keepcalm` (`cloudflare.config.ts`). It needs two repository secrets: `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN` with Account › Workers Scripts › Edit and Zone › Workers Routes › Edit on `keepcalm.fun`. Without them it publishes nothing and says so.
 
 `www.keepcalm.fun` is sent to `keepcalm.fun` by a Redirect Rule of the Cloudflare zone.
+
+## License
+
+The code is under the [MIT license](LICENSE). Pictures, icons and words are not: all rights reserved. The fonts keep their own license. See [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
