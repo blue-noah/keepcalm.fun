@@ -4,8 +4,8 @@ import { withSite } from './serve.mjs';
 
 await withSite(async (browser, base) => {
   for (const [lang, path, locale] of [
-    ['it', '', 'it-IT'],
-    ['en', 'en/', 'en-GB']
+    ['en', '', 'en-GB'],
+    ['it', 'it/', 'it-IT']
   ]) {
     const page = await browser.newPage({ locale, viewport: { width: 1200, height: 630 } });
     await page.goto(base + path, { waitUntil: 'networkidle' });
