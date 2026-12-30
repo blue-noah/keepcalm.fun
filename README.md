@@ -23,6 +23,7 @@ Every merge into `main` is published by the `ci` workflow, as the assets-only Wo
 These live in the Cloudflare zone, not here:
 
 - a Redirect Rule sends `www.keepcalm.fun` and `m.keepcalm.fun` to `keepcalm.fun`;
+- a Response Header Transform Rule sets `Cache-Control: no-store` on every 404. Without it a missing file of `/assets/` would take the headers of the path, and browsers would remember the error for a year;
 - the minimum TLS version is 1.2, and HSTS lasts six months, without subdomains or preload;
 - the SSL mode is Full. Full (strict) would break the subdomains that point to the mail provider.
 
