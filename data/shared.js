@@ -6,7 +6,7 @@ export const links = {
   hirahiraPlay: 'https://hirahira.keepcalm.fun/play',
   hirahiraAmiga: 'https://amiga.hirahira.keepcalm.fun/',
   hirahiraMsx: 'https://msx.hirahira.keepcalm.fun/',
-  dinoshark: 'https://blue-noah.github.io/dinoshark-game/',
+  dinoshark: 'https://dinoshark.keepcalm.fun/',
   dinosharkCode: 'https://github.com/blue-noah/dinoshark-game'
 };
 
