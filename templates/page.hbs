@@ -6,7 +6,7 @@
   <link rel="canonical" href="{{site}}{{path}}" />
   <link rel="alternate" hreflang="{{lang}}" href="{{site}}{{path}}" />
   <link rel="alternate" hreflang="{{other.lang}}" href="{{site}}{{other.path}}" />
-  <link rel="alternate" hreflang="x-default" href="{{site}}/en/" />
+  <link rel="alternate" hreflang="x-default" href="{{site}}/" />
   <meta name="theme-color" content="#ffdfc9" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="keepcalm.fun" />
@@ -20,12 +20,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <!-- First visit to the Italian page with a browser in another language: go to the English one.
-       The language switch stores the choice, which wins from then on. -->
+  <!-- First visit to the English page with an Italian browser: go to the Italian one. The language
+       switch stores the choice, which wins from then on. The Italian page never sends anyone away:
+       search engines browse in English and have to be able to read it. -->
   <script>
     try {
       const lang = localStorage.getItem('lang') ?? navigator.language;
-      if (document.documentElement.lang === 'it' && !/^it\b/i.test(lang)) location.replace('/en/' + location.hash);
+      if (document.documentElement.lang === 'en' && /^it\b/i.test(lang)) location.replace('/it/' + location.hash);
     } catch {}
   </script>
   <!-- Inline: Chrome ignores the opt-in when it arrives late from a stylesheet. -->

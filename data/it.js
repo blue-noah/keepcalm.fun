@@ -1,12 +1,12 @@
 export const it = {
   lang: 'it',
-  path: '/',
+  path: '/it/',
   locale: 'it_IT',
   title: 'keepcalm.fun: giochi tranquilli nel browser',
   description:
     'HiraHira, un puzzle di fiori che cadono, e Dinoshark, un platform per bambini. Gratis, nel browser.',
   skip: 'Vai ai giochi',
-  other: { lang: 'en', path: '/en/', label: 'English' },
+  other: { lang: 'en', path: '/', label: 'English' },
   hero: {
     title: 'Con calma, è solo un gioco.',
     text: 'Due giochi in cui non si perde mai. Si aprono nel browser, gratis e senza registrarsi.'

@@ -19,8 +19,8 @@ await withSite(async (browser, base) => {
   const lang = (page) => page.locator('html').getAttribute('lang');
 
   for (const [path, locale] of [
-    ['', 'it-IT'],
-    ['en/', 'en-GB']
+    ['', 'en-GB'],
+    ['it/', 'it-IT']
   ]) {
     for (const width of [360, 1280]) {
       const page = await open(path, locale, width);
@@ -44,13 +44,19 @@ await withSite(async (browser, base) => {
     }
   }
 
-  const page = await open('', 'en-US');
-  await page.waitForURL('**/en/');
-  check((await lang(page)) === 'en', 'an English browser goes to /en/');
-  await page.locator('.bar__lang').click();
-  await page.waitForURL(base);
-  await page.reload();
-  check((await lang(page)) === 'it', 'choosing Italian is remembered');
+  const italian = await open('', 'it-IT');
+  await italian.waitForURL('**/it/');
+  check((await lang(italian)) === 'it', 'an Italian browser goes to /it/');
+  await italian.locator('.bar__lang').click();
+  await italian.waitForURL(base);
+  await italian.reload();
+  check((await lang(italian)) === 'en', 'choosing English is remembered');
+
+  // Search engines read the pages with an English browser.
+  const english = await open('it/', 'en-US');
+  check((await lang(english)) === 'it', 'an English browser can read /it/');
+  const french = await open('', 'fr-FR');
+  check((await lang(french)) === 'en', 'any other browser stays on the English page');
 
   for (const file of ['sitemap.xml', 'robots.txt', 'og-it.jpg', 'og-en.jpg', 'favicon.svg']) {
     check((await fetch(base + file)).ok, `/${file} is there`);

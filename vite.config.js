@@ -6,17 +6,17 @@ import { it } from './data/it.js';
 import { links, seasons, site, toys } from './data/shared.js';
 
 const root = import.meta.dirname;
-const pages = { '/index.html': it, '/en/index.html': en, '/404.html': it };
+const pages = { '/index.html': en, '/it/index.html': it, '/404.html': en };
 
 const seoFiles = () => ({
   name: 'seo-files',
   generateBundle() {
-    const alternates = [it, en]
+    const alternates = [en, it]
       .map(
         ({ lang, path }) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${site}${path}"/>`
       )
       .join('');
-    const urls = [it, en].map(({ path }) => `<url><loc>${site}${path}</loc>${alternates}</url>`);
+    const urls = [en, it].map(({ path }) => `<url><loc>${site}${path}</loc>${alternates}</url>`);
     this.emitFile({
       type: 'asset',
       fileName: 'sitemap.xml',
@@ -41,7 +41,7 @@ export default defineConfig({
         links,
         toys,
         seasons: seasons.map((id) => ({ id, ...pages[page].hirahira.seasons[id] })),
-        en: en.notFound
+        it: it.notFound
       })
     })
   ],
@@ -50,7 +50,7 @@ export default defineConfig({
     cssTarget: ['chrome120', 'edge120', 'firefox117', 'safari17.2'],
     assetsInlineLimit: 0,
     rolldownOptions: {
-      input: ['index.html', 'en/index.html', '404.html'].map((page) => resolve(root, page))
+      input: ['index.html', 'it/index.html', '404.html'].map((page) => resolve(root, page))
     }
   }
 });
