@@ -307,7 +307,7 @@
     }
     & span {
       display: block;
-      padding: 0.4rem clamp(0.6rem, 2.6vw, 0.95rem);
+      padding: 0.4rem clamp(0.35rem, 2vw, 0.95rem);
       border-radius: 2rem;
       font-weight: 600;
     }

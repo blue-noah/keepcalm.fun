@@ -28,6 +28,12 @@
       const lang = localStorage.getItem('lang') ?? navigator.language;
       if (document.documentElement.lang === 'en' && /^it\b/i.test(lang)) location.replace('/it/' + location.hash);
     } catch {}
+    addEventListener('click', ({ target }) => {
+      const link = target.closest('.bar__lang');
+      try {
+        if (link) localStorage.setItem('lang', link.lang);
+      } catch {}
+    });
   </script>
   <!-- Inline: Chrome ignores the opt-in when it arrives late from a stylesheet. -->
   <style>
@@ -48,7 +54,7 @@
   <header class="hero" id="top">
     <nav class="bar">
       <a class="bar__name" href="{{path}}">keepcalm.fun</a>
-      <a class="bar__lang" href="{{other.path}}" hreflang="{{other.lang}}" lang="{{other.lang}}" onclick="try { localStorage.setItem('lang', this.lang) } catch {}">{{other.label}}</a>
+      <a class="bar__lang" href="{{other.path}}" hreflang="{{other.lang}}" lang="{{other.lang}}">{{other.label}}</a>
     </nav>
     <div class="hero__words">
       <h1>{{hero.title}}</h1>
