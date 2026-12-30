@@ -1,18 +1,25 @@
-// Smoke test of the built site in Chromium: pnpm build && pnpm smoke
+// Smoke test of the built site in Chromium, Firefox and WebKit: pnpm build && pnpm smoke
+import { chromium, firefox, webkit } from 'playwright';
 import { withSite } from './serve.mjs';
 
 let failed = false;
-const check = (ok, message) => {
+const report = (ok, message) => {
   console.log(`${ok ? '✓' : '✗'} ${message}`);
   if (!ok) failed = true;
 };
 
-await withSite(async (browser, base) => {
+async function visit(type, base) {
+  const browser = await type.launch();
+  const check = (ok, message) => report(ok, `${type.name()} ${message}`);
   const open = async (path, locale, width = 1280) => {
     const context = await browser.newContext({ locale, viewport: { width, height: 900 } });
     const page = await context.newPage();
-    page.on('pageerror', (error) => check(false, `${path}: ${error.message}`));
-    page.on('console', (m) => m.type() === 'error' && check(false, `${path}: ${m.text()}`));
+    const complain = (message) => {
+      // Headless Firefox has no visible window to play the page transition in.
+      if (!message.includes('Skipped ViewTransition')) check(false, `${path}: ${message}`);
+    };
+    page.on('pageerror', (error) => complain(error.message));
+    page.on('console', (m) => m.type() === 'error' && complain(m.text()));
     await page.goto(base + path, { waitUntil: 'networkidle' });
     return page;
   };
@@ -29,15 +36,17 @@ await withSite(async (browser, base) => {
       check(!wide, `${name}: nothing sticks out sideways`);
       for (const image of await page.locator('img:visible').all()) {
         await image.scrollIntoViewIfNeeded();
-        const loaded = await image.evaluate((i) =>
-          i.decode().then(
-            () => true,
-            () => false
-          )
-        );
+        // Firefox starts a lazy picture a moment after the scroll: wait for it.
+        const loaded = await image
+          .evaluate((i) => i.complete || new Promise((done) => (i.onload = i.onerror = done)))
+          .then(() => image.evaluate((i) => i.naturalWidth > 0));
         if (!loaded) check(false, `${name}: ${await image.getAttribute('src')} does not load`);
       }
       check((await page.locator('.season:visible').count()) === 1, `${name}: one season on show`);
+      const rows = await page
+        .locator('.seasons__pick label')
+        .evaluateAll((labels) => new Set(labels.map((label) => label.offsetTop)).size);
+      check(rows === 1, `${name}: the seasons are on one row`);
       await page.locator('[value=autumn]').check();
       check(await page.locator('.season--autumn').isVisible(), `${name}: the season changes`);
       await page.context().close();
@@ -58,8 +67,17 @@ await withSite(async (browser, base) => {
   const french = await open('', 'fr-FR');
   check((await lang(french)) === 'en', 'any other browser stays on the English page');
 
+  const lost = await open('404.html', 'en-GB');
+  const ways = await lost.locator('a').evaluateAll((links) => links.map((a) => a.pathname));
+  check(ways.join() === '/,/it/', 'the 404 page leads to both languages');
+  await browser.close();
+}
+
+await withSite(async (base) => {
+  await Promise.all([chromium, firefox, webkit].map((type) => visit(type, base)));
+
   for (const file of ['sitemap.xml', 'robots.txt', 'og-it.jpg', 'og-en.jpg', 'favicon.svg']) {
-    check((await fetch(base + file)).ok, `/${file} is there`);
+    report((await fetch(base + file)).ok, `/${file} is there`);
   }
 });
 process.exit(failed ? 1 : 0);

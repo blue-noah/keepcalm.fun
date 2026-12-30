@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import handlebars from 'vite-plugin-handlebars';
@@ -30,9 +32,35 @@ const seoFiles = () => ({
   }
 });
 
+// The pages have a few inline scripts and styles: the policy in _headers allows those and no others.
+const contentSecurityPolicy = () => ({
+  name: 'content-security-policy',
+  apply: 'build',
+  async writeBundle({ dir }, bundle) {
+    const names = Object.keys(bundle).filter((name) => name.endsWith('.html'));
+    const html = (
+      await Promise.all(names.map((name) => readFile(resolve(dir, name), 'utf8')))
+    ).join('');
+    const hashes = (tag) => {
+      const texts = [...html.matchAll(new RegExp(`<${tag}>(.*?)</${tag}>`, 'gs'))];
+      const all = texts.map(([, text]) => createHash('sha256').update(text).digest('base64'));
+      return [...new Set(all)].map((hash) => `'sha256-${hash}'`).join(' ');
+    };
+    const file = resolve(dir, '_headers');
+    const headers = await readFile(file, 'utf8');
+    await writeFile(
+      file,
+      headers
+        .replace(/(?<=script-src )INLINE_SCRIPTS/, hashes('script'))
+        .replace(/(?<=style-src 'self' )INLINE_STYLES/, hashes('style'))
+    );
+  }
+});
+
 export default defineConfig({
   plugins: [
     seoFiles(),
+    contentSecurityPolicy(),
     handlebars({
       partialDirectory: resolve(root, 'templates'),
       context: (page) => ({
