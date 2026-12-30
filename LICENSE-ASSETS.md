@@ -15,7 +15,7 @@ They may not be copied, modified, distributed or used, in whole or in part, with
 
 ## Fonts
 
-Under the SIL Open Font License 1.1, from their own authors:
+In `fonts/`, under the SIL Open Font License 1.1, from their own authors:
 
 - Bagel Fat One: [`public/fonts/OFL-bagel-fat-one.txt`](public/fonts/OFL-bagel-fat-one.txt)
 - Hanken Grotesk: [`public/fonts/OFL-hanken-grotesk.txt`](public/fonts/OFL-hanken-grotesk.txt)
