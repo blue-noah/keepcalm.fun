@@ -1,6 +1,6 @@
 # keepcalm.fun
 
-The front door to the games on [keepcalm.fun](https://keepcalm.fun): HiraHira and Dinoshark. One page that goes from dawn to night as you scroll, in English at `/` and in Italian at `/it/`. Static HTML and CSS, built with Vite; the only JavaScript picks the language and today's season, and counts the visits with Cloudflare Web Analytics.
+The front door to the games on [keepcalm.fun](https://keepcalm.fun): HiraHira, Dinoshark and Zakix. One page that goes from dawn to night as you scroll, in English at `/` and in Italian at `/it/`. Static HTML and CSS, built with Vite; the only JavaScript picks the language and today's season, and counts the visits with Cloudflare Web Analytics.
 
 ```sh
 pnpm install

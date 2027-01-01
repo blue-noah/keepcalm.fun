@@ -9,7 +9,8 @@ export const links = {
   dinoshark: 'https://dinoshark.keepcalm.fun/',
   dinosharkPlay: 'https://dinoshark.keepcalm.fun/play/',
   dinosharkAmiga: 'https://dinoshark.keepcalm.fun/amiga',
-  dinosharkMsx: 'https://dinoshark.keepcalm.fun/msx'
+  dinosharkMsx: 'https://dinoshark.keepcalm.fun/msx',
+  zakix: 'https://zakix.keepcalm.fun/'
 };
 
 export const seasons = ['spring', 'summer', 'autumn', 'winter'];

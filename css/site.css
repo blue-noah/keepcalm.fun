@@ -25,6 +25,7 @@
     --color-sky-noon: oklch(85% 0.075 230);
     --color-sky-afternoon: oklch(90% 0.06 80);
     --color-sky-sunset: oklch(80% 0.115 45);
+    --color-sky-ember: oklch(74% 0.125 28);
     --color-sky-dusk: oklch(52% 0.13 330);
     --color-sky-night: oklch(25% 0.075 280);
     --color-star: oklch(96% 0.04 95);
@@ -146,13 +147,17 @@
   .beach {
     background: linear-gradient(in oklab, var(--color-sky-afternoon), var(--color-sky-sunset));
   }
+  .slab {
+    background: linear-gradient(in oklab, var(--color-sky-sunset), var(--color-sky-ember));
+  }
   .game__words {
     display: grid;
     gap: 1.1rem;
     max-width: 34rem;
   }
   @media (width >= 60rem) {
-    .garden {
+    .garden,
+    .slab {
       grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
     }
     .beach {
@@ -182,7 +187,7 @@
       radial-gradient(circle at 94% 62%, var(--color-star) 0 0.1rem, transparent 0.13rem),
       linear-gradient(
         in oklab,
-        var(--color-sky-sunset),
+        var(--color-sky-ember),
         var(--color-sky-dusk) 32%,
         var(--color-sky-night) 62%
       );
