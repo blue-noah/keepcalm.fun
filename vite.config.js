@@ -51,7 +51,7 @@ const contentSecurityPolicy = () => ({
     await writeFile(
       file,
       headers
-        .replace(/(?<=script-src )INLINE_SCRIPTS/, hashes('script'))
+        .replace(/(?<=script-src [^;]*)INLINE_SCRIPTS/, hashes('script'))
         .replace(/(?<=style-src 'self' )INLINE_STYLES/, hashes('style'))
     );
   }
@@ -77,6 +77,8 @@ export default defineConfig({
     // The CSS ships as written, native nesting included.
     cssTarget: ['chrome120', 'edge120', 'firefox117', 'safari17.2'],
     assetsInlineLimit: 0,
+    // The pages have no modules of their own to preload, and the policy would refuse the helper.
+    modulePreload: { polyfill: false },
     rolldownOptions: {
       input: ['index.html', 'it/index.html', '404.html'].map((page) => resolve(root, page))
     }

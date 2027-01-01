@@ -1,7 +1,7 @@
 // The social pictures and the touch icon, taken from the built site: pnpm build && pnpm og
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { withSite } from './serve.mjs';
+import { countNoVisit, withSite } from './serve.mjs';
 
 await withSite(async (base) => {
   const browser = await chromium.launch();
@@ -14,6 +14,7 @@ await withSite(async (base) => {
       viewport: { width: 1200, height: 630 },
       bypassCSP: true
     });
+    await countNoVisit(page);
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.addStyleTag({
       content: '.bar__lang, .hero__words p { display: none } h1 { font-size: 8rem !important }'

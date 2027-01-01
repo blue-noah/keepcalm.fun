@@ -40,7 +40,8 @@ export const en = {
   night: {
     title: 'That’s enough for today.',
     text: 'The games will still be here tomorrow.',
-    top: 'Back to morning'
+    top: 'Back to morning',
+    counted: 'We count visits with Cloudflare Web Analytics, without cookies.'
   },
   notFound: {
     title: 'Nothing here.',
