@@ -33,8 +33,10 @@ export const it = {
     lead: 'Metà squalo, metà dinosauro, sempre affamato di frutta e verdura.',
     text: 'Un platform per bambini di cinque anni: niente da leggere, niente tempo che scade. Si mangiano i colori dell’arcobaleno e la sera si va a dormire.',
     play: 'Gioca a Dinoshark',
-    more: 'Guarda il codice',
+    more: 'Scopri il gioco',
     needs: 'Su iPhone e iPad aggiungilo alla schermata Home per giocare a schermo intero.',
+    also: 'In lavorazione per',
+    and: 'e',
     alt: 'Il dinoshark corre sulla spiaggia tra palme, peperoni e ciliegie, sotto un ponte arcobaleno.'
   },
   night: {

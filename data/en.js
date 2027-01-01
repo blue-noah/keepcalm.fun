@@ -33,8 +33,10 @@ export const en = {
     lead: 'Half shark, half dinosaur, always hungry for fruit and veg.',
     text: 'A platformer for five-year-olds: nothing to read, no clock running out. You eat the colours of the rainbow, and in the evening you go to bed.',
     play: 'Play Dinoshark',
-    more: 'See the code',
+    more: 'About the game',
     needs: 'On iPhone and iPad, add it to the Home Screen to play full screen.',
+    also: 'In the works for',
+    and: 'and',
     alt: 'The dinoshark runs along the beach among palms, peppers and cherries, under a rainbow bridge.'
   },
   night: {
