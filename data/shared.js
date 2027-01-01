@@ -7,7 +7,9 @@ export const links = {
   hirahiraAmiga: 'https://amiga.hirahira.keepcalm.fun/',
   hirahiraMsx: 'https://msx.hirahira.keepcalm.fun/',
   dinoshark: 'https://dinoshark.keepcalm.fun/',
-  dinosharkCode: 'https://github.com/blue-noah/dinoshark-game'
+  dinosharkPlay: 'https://dinoshark.keepcalm.fun/play/',
+  dinosharkAmiga: 'https://dinoshark.keepcalm.fun/amiga',
+  dinosharkMsx: 'https://dinoshark.keepcalm.fun/msx'
 };
 
 export const seasons = ['spring', 'summer', 'autumn', 'winter'];
