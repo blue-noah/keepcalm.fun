@@ -6,10 +6,10 @@ The [MIT license](LICENSE) covers the code of this repository only. It does not 
 
 Copyright (c) 2026 Demis Gallisto. All rights reserved.
 
-- the pictures in `img/`, from HiraHira and Dinoshark
+- the pictures in `img/`, from HiraHira, Dinoshark and Zakix
 - the icons and the social pictures: `public/favicon.svg`, `public/apple-touch-icon.png`, `public/og-it.jpg`, `public/og-en.jpg`
 - the words of the site, in `data/it.js` and `data/en.js`
-- the names HiraHira and Dinoshark
+- the names HiraHira, Dinoshark and Zakix
 
 They may not be copied, modified, distributed or used, in whole or in part, without the prior written permission of the copyright holder.
 

@@ -4,12 +4,12 @@ export const en = {
   locale: 'en_GB',
   title: 'keepcalm.fun: calm games in your browser',
   description:
-    'HiraHira, a puzzle of falling blossoms, and Dinoshark, a platformer for small children. Free, in your browser.',
+    'HiraHira, a puzzle of falling blossoms, Dinoshark, a platformer for small children, and soon Zakix, an arcade game of clean cuts. Free, in your browser.',
   skip: 'Skip to the games',
   other: { lang: 'it', path: '/it/', label: 'Italiano' },
   hero: {
     title: 'Keep calm, it’s only a game.',
-    text: 'Two games you can never lose. They open in your browser, free and with no sign-up.'
+    text: 'Two games you can never lose, free in your browser with no sign-up. And a wilder one on its way.'
   },
   hirahira: {
     title: 'HiraHira',
@@ -38,6 +38,14 @@ export const en = {
     also: 'In the works for',
     and: 'and',
     alt: 'The dinoshark runs along the beach among palms, peppers and cherries, under a rainbow bridge.'
+  },
+  zakix: {
+    title: 'Zakix',
+    lead: 'Somebody lives on this slab, and you are cutting it up.',
+    text: 'An arcade game of clean cuts: the empty piece falls, what is left fills the screen. Just don’t let the tenant touch the blade.',
+    more: 'Have a look at Zakix',
+    needs: 'The game is in the works. On its site there is already a slab to cut.',
+    alt: 'A blue slab after a cut: the green piece falls away and the word ZAKUN! covers the middle.'
   },
   night: {
     title: 'That’s enough for today.',
