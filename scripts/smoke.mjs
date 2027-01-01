@@ -1,6 +1,6 @@
 // Smoke test of the built site in Chromium, Firefox and WebKit: pnpm build && pnpm smoke
 import { chromium, firefox, webkit } from 'playwright';
-import { withSite } from './serve.mjs';
+import { countNoVisit, withSite } from './serve.mjs';
 
 let failed = false;
 const report = (ok, message) => {
@@ -13,6 +13,7 @@ async function visit(type, base) {
   const check = (ok, message) => report(ok, `${type.name()} ${message}`);
   const open = async (path, locale, width = 1280) => {
     const context = await browser.newContext({ locale, viewport: { width, height: 900 } });
+    await countNoVisit(context);
     const page = await context.newPage();
     const complain = (message) => {
       // Headless Firefox has no visible window to play the page transition in.
@@ -42,6 +43,10 @@ async function visit(type, base) {
           .then(() => image.evaluate((i) => i.naturalWidth > 0));
         if (!loaded) check(false, `${name}: ${await image.getAttribute('src')} does not load`);
       }
+      check(
+        (await page.evaluate(() => globalThis.counted)) === 1,
+        `${name}: the visit is counted once`
+      );
       check((await page.locator('.season:visible').count()) === 1, `${name}: one season on show`);
       const rows = await page
         .locator('.seasons__pick label')

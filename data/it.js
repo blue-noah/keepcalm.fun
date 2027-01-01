@@ -40,7 +40,8 @@ export const it = {
   night: {
     title: 'Per oggi basta così.',
     text: 'I giochi sono ancora qui domani.',
-    top: 'Torna al mattino'
+    top: 'Torna al mattino',
+    counted: 'Contiamo le visite con Cloudflare Web Analytics, senza cookie.'
   },
   notFound: {
     title: 'Qui non c’è niente.',

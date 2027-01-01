@@ -136,6 +136,7 @@
       <h2>{{night.title}}</h2>
       <p>{{night.text}}</p>
       <p><a href="#top">{{night.top}}</a></p>
+      <p class="note">{{night.counted}}</p>
     </div>
     <img
       class="night__dino"
@@ -145,4 +146,10 @@
       width="782" height="790" loading="lazy" alt=""
     />
   </footer>
+  <!-- Cloudflare Web Analytics. The token is not a secret: every page shows it. -->
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "0cd10ba08c0d4989b6d9e861a8c15244"}'
+  ></script>
 </body>
